@@ -54,7 +54,7 @@ Claude's best guess from the photos and still need to be confirmed on the real r
      its own continuous servo.
    - **Confirmed:** they sweep along the edges of the field (walls) and pull balls in toward the
      center intake roller.
-   - Spin direction for each side still to be found by testing.
+   - **Confirmed:** both servos are direction FORWARD.
 
 3. **Ramp / hopper**
    - Clear polycarbonate floor that slopes from the intake up toward the rear.
@@ -65,7 +65,7 @@ Claude's best guess from the photos and still need to be confirmed on the real r
    - A servo-driven hub with two flat perforated aluminum arms (like windmill blades) inside the
      frame near the rear.
    - Rotates to push/lift balls from the hopper up into the launcher **(?)**.
-   - Continuous servo. **Confirmed:** servo direction is FORWARD.
+   - Continuous servo. **Confirmed:** servo direction is REVERSE.
 
 5. **Launcher** — `launcher` motor
    - Rear tower built from aluminum channel with a clear polycarbonate box around it.
@@ -84,14 +84,14 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 | Control Hub | IMU (I2C 0) | `imu` | REV internal IMU |
 | Expansion Hub | Motor | `launcher` | Flywheel |
 | Expansion Hub | Motor | `intake` | Front roller bar **(?)** |
-| Expansion Hub | Continuous servo | `windmillServo` | Feeder into the launcher; direction FORWARD |
-| Expansion Hub | Continuous servo | `left_intake_servo` | Front-left corner sweeper wheel |
-| Expansion Hub | Continuous servo | `right_intake_servo` | Front-right corner sweeper wheel |
+| Expansion Hub | Continuous servo | `windmillServo` | Feeder into the launcher; direction REVERSE |
+| Expansion Hub | Continuous servo | `left_intake_servo` | Front-left corner sweeper wheel; direction FORWARD |
+| Expansion Hub | Continuous servo | `right_intake_servo` | Front-right corner sweeper wheel; direction FORWARD |
 
 ## Open questions to confirm on the robot
 
 - Is the intake motor the one driving the front roller bar?
-- Which direction should the intake, corner sweepers and launcher spin? (Windmill = FORWARD.)
+- Which direction should the intake and launcher motors spin? (All servo directions are confirmed.)
 - Control Hub orientation (logo and USB direction) for the IMU — **deferred** until we need
   field-centric drive or the IMU.
 - Motor types/gear ratios (drive and launcher) — matters for speed settings later.
