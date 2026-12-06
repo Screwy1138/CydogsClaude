@@ -116,7 +116,7 @@ All names, directions, powers and speeds live in `TrixHardware.java`.
 
 | Control | Action |
 |---|---|
-| Triangle | Launcher on (power 0.45) |
+| Triangle | Launcher on (power 0.52) |
 | Cross (X) | Launcher off |
 | Right trigger (hold) | Intake in: roller 0.85 + both corner sweepers pulling to center |
 | Left trigger (hold) | Intake out: roller reversed at 0.50, sweepers stopped |
