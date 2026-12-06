@@ -30,7 +30,10 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 
 - **Mecanum drive**: four yellow goBILDA mecanum wheels, one at each corner.
 - Drive motors on the Control Hub: `FrontLeftWheel`, `FrontRightWheel`, `BackLeftWheel`, `BackRightWheel`.
-- Motor directions are unknown and will be found by testing (no reuse of old code).
+- **Confirmed motor directions:** `BackRightWheel` = REVERSE; `FrontLeftWheel`, `BackLeftWheel`,
+  `FrontRightWheel` = FORWARD. This is unusual for mecanum (normally one whole side is reversed);
+  the team thinks one motor has a hardware/wiring difference, but these settings are known to be
+  correct for this robot. If a drive motor is ever replaced, re-check its direction.
 - No odometry pods or Pinpoint were visible. Matches "no position tracking yet."
 
 ## Electronics
@@ -77,10 +80,10 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 
 | Hub | Device | Config name | Notes |
 |---|---|---|---|
-| Control Hub | Motor | `BackLeftWheel` | Mecanum drive |
-| Control Hub | Motor | `FrontLeftWheel` | Mecanum drive |
-| Control Hub | Motor | `BackRightWheel` | Mecanum drive |
-| Control Hub | Motor | `FrontRightWheel` | Mecanum drive |
+| Control Hub | Motor | `BackLeftWheel` | Mecanum drive; FORWARD |
+| Control Hub | Motor | `FrontLeftWheel` | Mecanum drive; FORWARD |
+| Control Hub | Motor | `BackRightWheel` | Mecanum drive; REVERSE |
+| Control Hub | Motor | `FrontRightWheel` | Mecanum drive; FORWARD |
 | Control Hub | IMU (I2C 0) | `imu` | REV internal IMU |
 | Expansion Hub | Motor | `launcher` | Flywheel; direction FORWARD |
 | Expansion Hub | Motor | `intake` | Front roller bar **(?)**; direction FORWARD |
@@ -91,7 +94,6 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 ## Open questions to confirm on the robot
 
 - Is the intake motor the one driving the front roller bar?
-- Drive motor directions (all mechanism motor and servo directions are confirmed).
 - Control Hub orientation (logo and USB direction) for the IMU — **deferred** until we need
   field-centric drive or the IMU.
 - Motor types/gear ratios (drive and launcher) — matters for speed settings later.
