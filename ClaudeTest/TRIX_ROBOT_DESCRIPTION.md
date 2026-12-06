@@ -97,3 +97,28 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 - Control Hub orientation (logo and USB direction) for the IMU — **deferred** until we need
   field-centric drive or the IMU.
 - Motor types/gear ratios (drive and launcher) — matters for speed settings later.
+
+## TeleOp controls (Trix TeleOp)
+
+Code: `TeamCode/src/main/java/org/firstinspires/ftc/teamcode/cydogs/trix/`.
+All names, directions, powers and speeds live in `TrixHardware.java`.
+
+**Gamepad 1 — driving (robot-centric)**
+
+| Control | Action |
+|---|---|
+| Left stick | Drive / strafe, slow and precise |
+| Right stick | Drive / strafe, fast (curved response) |
+| Right / left trigger | Turn right / left, fast |
+| Right / left bumper | Turn right / left, slow |
+
+**Gamepad 2 — mechanisms**
+
+| Control | Action |
+|---|---|
+| Triangle | Launcher on (power 0.45) |
+| Cross (X) | Launcher off |
+| Right trigger (hold) | Intake in: roller 0.85 + both corner sweepers pulling to center |
+| Left trigger (hold) | Intake out: roller reversed at 0.50, sweepers stopped |
+| Right bumper (hold) | Windmill feeds toward the launcher |
+| Left bumper (hold) | Windmill runs backward |
