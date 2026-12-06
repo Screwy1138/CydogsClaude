@@ -49,11 +49,12 @@ Claude's best guess from the photos and still need to be confirmed on the real r
    - Driven through a large gear/pulley on the left end **(?)**, from a motor inside the frame.
    - Pulls balls off the floor into the robot.
 
-2. **Front corner wheels** — `left_intake_servo` and `right_intake_servo` **(?)**
+2. **Front corner sweeper wheels** — `left_intake_servo` and `right_intake_servo`
    - One grey wheel at each front corner, just ahead of the front mecanum wheels, each driven by
-     its own servo (servos are continuous rotation per the config).
-   - Probably spin to funnel or guide balls toward the roller bar **(?)**. Confirm what they touch
-     (floor vs. balls) and which way they should spin.
+     its own continuous servo.
+   - **Confirmed:** they sweep along the edges of the field (walls) and pull balls in toward the
+     center intake roller.
+   - Spin direction for each side still to be found by testing.
 
 3. **Ramp / hopper**
    - Clear polycarbonate floor that slopes from the intake up toward the rear.
@@ -64,13 +65,13 @@ Claude's best guess from the photos and still need to be confirmed on the real r
    - A servo-driven hub with two flat perforated aluminum arms (like windmill blades) inside the
      frame near the rear.
    - Rotates to push/lift balls from the hopper up into the launcher **(?)**.
-   - Continuous servo per the config.
+   - Continuous servo. **Confirmed:** servo direction is FORWARD.
 
 5. **Launcher** — `launcher` motor
    - Rear tower built from aluminum channel with a clear polycarbonate box around it.
    - Inside: a single black wheel on a horizontal shaft — a **flywheel** that shoots the balls.
-   - A white rectangular part is mounted on the left side of the tower **(?)** (could be a motor
-     cover, sensor, or spacer — not in the hardware config, so confirm what it is).
+   - A white rectangular part on the left side of the tower is an **LED that is not hooked up**.
+     Ignore it in code for now.
 
 ## Hardware config (from the user)
 
@@ -83,15 +84,14 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 | Control Hub | IMU (I2C 0) | `imu` | REV internal IMU |
 | Expansion Hub | Motor | `launcher` | Flywheel |
 | Expansion Hub | Motor | `intake` | Front roller bar **(?)** |
-| Expansion Hub | Continuous servo | `windmillServo` | Feeder into the launcher |
-| Expansion Hub | Continuous servo | `left_intake_servo` | Front-left corner wheel **(?)** |
-| Expansion Hub | Continuous servo | `right_intake_servo` | Front-right corner wheel **(?)** |
+| Expansion Hub | Continuous servo | `windmillServo` | Feeder into the launcher; direction FORWARD |
+| Expansion Hub | Continuous servo | `left_intake_servo` | Front-left corner sweeper wheel |
+| Expansion Hub | Continuous servo | `right_intake_servo` | Front-right corner sweeper wheel |
 
 ## Open questions to confirm on the robot
 
 - Is the intake motor the one driving the front roller bar?
-- What do the two grey corner wheels do, and are they `left_intake_servo` / `right_intake_servo`?
-- Which direction should each mechanism spin to move a ball inward / upward / out?
-- Control Hub orientation (logo and USB direction) for the IMU, if we use field-centric drive.
-- What is the white part on the side of the launcher tower?
+- Which direction should the intake, corner sweepers and launcher spin? (Windmill = FORWARD.)
+- Control Hub orientation (logo and USB direction) for the IMU — **deferred** until we need
+  field-centric drive or the IMU.
 - Motor types/gear ratios (drive and launcher) — matters for speed settings later.
