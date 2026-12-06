@@ -82,8 +82,8 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 | Control Hub | Motor | `BackRightWheel` | Mecanum drive |
 | Control Hub | Motor | `FrontRightWheel` | Mecanum drive |
 | Control Hub | IMU (I2C 0) | `imu` | REV internal IMU |
-| Expansion Hub | Motor | `launcher` | Flywheel |
-| Expansion Hub | Motor | `intake` | Front roller bar **(?)** |
+| Expansion Hub | Motor | `launcher` | Flywheel; direction FORWARD |
+| Expansion Hub | Motor | `intake` | Front roller bar **(?)**; direction FORWARD |
 | Expansion Hub | Continuous servo | `windmillServo` | Feeder into the launcher; direction REVERSE |
 | Expansion Hub | Continuous servo | `left_intake_servo` | Front-left corner sweeper wheel; direction FORWARD |
 | Expansion Hub | Continuous servo | `right_intake_servo` | Front-right corner sweeper wheel; direction FORWARD |
@@ -91,7 +91,7 @@ Claude's best guess from the photos and still need to be confirmed on the real r
 ## Open questions to confirm on the robot
 
 - Is the intake motor the one driving the front roller bar?
-- Which direction should the intake and launcher motors spin? (All servo directions are confirmed.)
+- Drive motor directions (all mechanism motor and servo directions are confirmed).
 - Control Hub orientation (logo and USB direction) for the IMU — **deferred** until we need
   field-centric drive or the IMU.
 - Motor types/gear ratios (drive and launcher) — matters for speed settings later.
