@@ -38,7 +38,7 @@ public final class TrixHardware {
         /** Left stick: slow, precise driving and strafing. */
         public static final double SLOW_DRIVE_SPEED = 0.40;
         /** Right stick: fast driving and strafing. */
-        public static final double FAST_DRIVE_SPEED = 0.80;
+        public static final double FAST_DRIVE_SPEED = 0.90;
         /** Bumpers: slow turning. */
         public static final double SLOW_TURN_SPEED = 0.30;
         /** Triggers: fast turning. */
