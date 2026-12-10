@@ -56,7 +56,7 @@ public final class TrixHardware {
         public static final DcMotor.ZeroPowerBehavior ROLLER_ZERO_POWER_BEHAVIOR = DcMotor.ZeroPowerBehavior.FLOAT;
 
         /** Roller power while pulling balls in. */
-        public static final double ROLLER_IN_POWER = 0.85;
+        public static final double ROLLER_IN_POWER = 0.90;
         /** Roller power while spitting balls out (positive number; the code makes it negative). */
         public static final double ROLLER_OUT_POWER = 0.50;
 
