@@ -114,7 +114,13 @@ public class TrixTeleop extends LinearOpMode {
     }
 
     private void showTelemetry() {
-        telemetry.addData("Launcher", launcher.isOn() ? "ON (%.2f)" : "off", launcher.getPower());
+        if (launcher.isOn()) {
+            telemetry.addData("Launcher", "ON %s  %.0f / %.0f RPM",
+                    launcher.isAtSpeed() ? "READY" : "spinning up",
+                    launcher.getCurrentRpm(), launcher.getTargetRpm());
+        } else {
+            telemetry.addData("Launcher", "off  (%.0f RPM)", launcher.getCurrentRpm());
+        }
         telemetry.addData("Intake", intake.getState());
         telemetry.addData("Feeder", feeder.getState());
         telemetry.addData("Front L / R", "%.2f / %.2f", drive.getFrontLeftPower(), drive.getFrontRightPower());

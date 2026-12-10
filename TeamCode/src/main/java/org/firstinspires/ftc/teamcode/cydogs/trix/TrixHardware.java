@@ -94,7 +94,17 @@ public final class TrixHardware {
         // FLOAT lets the flywheel coast down instead of slamming to a stop.
         public static final DcMotor.ZeroPowerBehavior ZERO_POWER_BEHAVIOR = DcMotor.ZeroPowerBehavior.FLOAT;
 
-        /** Flywheel power while the launcher is on. */
-        public static final double POWER = 0.48;
+        /** Encoder counts per flywheel turn: goBILDA 6000 RPM (1:1) motor, 28 counts per turn. */
+        public static final double TICKS_PER_REV = 28;
+
+        /**
+         * Flywheel speed while the launcher is on, in RPM. Shots too low: raise it. Too high: lower it.
+         * 2800 RPM is roughly what the old 0.48 power gave (0.48 x 6000 RPM motor). Top speed is
+         * about 6000 RPM, and leave some headroom so the motor can recover between shots.
+         */
+        public static final double TARGET_RPM = 2800;
+
+        /** How close to TARGET_RPM the flywheel must be for telemetry to say READY. */
+        public static final double READY_TOLERANCE_RPM = 100;
     }
 }
