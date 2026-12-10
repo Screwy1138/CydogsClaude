@@ -95,6 +95,6 @@ public final class TrixHardware {
         public static final DcMotor.ZeroPowerBehavior ZERO_POWER_BEHAVIOR = DcMotor.ZeroPowerBehavior.FLOAT;
 
         /** Flywheel power while the launcher is on. */
-        public static final double POWER = 0.52;
+        public static final double POWER = 0.48;
     }
 }
